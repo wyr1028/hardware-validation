@@ -114,9 +114,13 @@ features:
       and offers deep, but MTP crashes at 0.9 s, the login screen has no input,
       and SMC forces shutdown. The local pin+#3736 build and a DTB variant without
       apple,sleep-late-notice failed similarly. A newer ff4104ce635 + #3791
-      kernel/DTB completed one deep suspend/resume with manual power-button wake
-      (success 1, fail 0); RTC alarm wake remains untested.
-      The release DTB has no sleep node, so mem_sleep stays s2idle.
+      kernel/DTB, with the merged #4365 PMU RTC nodes added, completed three
+      deep suspend/resume cycles: one manual power-button wake and two
+      rtcwake alarm wakes (8 s and 15 s) that returned in the alarm second
+      with wake source NUB.SPMI0.SW3; suspend_stats reached success 7, fail 0.
+      While the trackpad was in use an MTP.DOCK.CHANNELS.AP0.IRQ wake could
+      arrive before the alarm. The release DTB has no sleep node, so mem_sleep
+      stays s2idle.
     state: broken
   display:
     aura: 1.0.0b19
