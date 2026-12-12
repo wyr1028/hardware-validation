@@ -42,15 +42,15 @@ features:
   boot:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/crypto-aes-and-boot.txt
+    date: '2026-12-12'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/followup-20261212/post-reboot-login/SUMMARY.txt
     issue: https://github.com/aurora-silicon/alarm-aurora/issues/551
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'the installer''s protocol: linux entry logs ''ctxr-execmem: kernel image
-      [...] does not fit window'' and ''unusable window: keeping the secondary CPUs
-      offline'' (ESP captures j704boot.log / j704kern.log), while this boot through
-      protocol: efi logs execmem-confine enforcing and brings up CPUs 0-9'
-    state: broken
+    note: generated UKI default after mkinitcpio -P (aurora-boot 20261018-29); first
+      Limine entry is the protocol efi UKI, 10 CPUs activated, renderD128 present,
+      plasmalogin active and the KDE greeter visible, with no manual ESP edits. The
+      old installer protocol linux entry was the 1-CPU path (#551).
+    state: working
   camera:
     aura: 1.0.0b19
     by: wyr1028
