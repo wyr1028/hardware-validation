@@ -81,11 +81,11 @@ features:
       unverified.
     state: working
   capture-privacy-overlay:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7649009896
-    kernel: 8c09f70c7f90
-    note: 'Exact-head linux#5295 (8c09f70c7f90, GNOME): strict-mode camera LED auto
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7650656368
+    kernel: d523a9da61e7
+    note: 'Exact-head linux#5295 (d523a9da61e7, GNOME): strict-mode camera LED auto
       vs camera=on indicator, HQ/LP/mixed admission after dcp_capture_indicator present,
       style flip, panel-off revoke/relight, mode 1->2 lock, clean 41 s shutdown/reboot,
       uncovered=0.'
