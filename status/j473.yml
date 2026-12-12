@@ -38,12 +38,10 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    aura: dev-4b565ff8bf5d
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5134#issuecomment-7650677727
-    kernel: 8a79722bb7452ed9d2f685441ca6d6d7b16b52ed
-    note: M2, 56 s. Matched TTM, Nouveau and Thunderbolt modules. No eGPU. DCP timeouts
-      at shutdown. Saved EDGE restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122302-e172b15c.log
+    kernel: e172b15ca8b4
+    note: EDGE cut c12122302-e172b15c
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -138,9 +136,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122050-e87e7105.log
-    kernel: e87e7105b37c
-    note: EDGE cut c12122050-e87e7105
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122302-e172b15c.log
+    kernel: e172b15ca8b4
+    note: EDGE cut c12122302-e172b15c
     state: working
   hdcp:
     by: MAC-J616S
@@ -267,12 +265,10 @@ features:
       with GTX 1080 eGPU active (0 failed units, Enforcing)'
     state: working
   s2idle:
-    aura: dev-4b565ff8bf5d
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5134#issuecomment-7650677727
-    kernel: 8a79722bb7452ed9d2f685441ca6d6d7b16b52ed
-    note: One 10 s RTC wake. Thunderbolt network carrier and M2 Vulkan after resume.
-      Disconnected Wi-Fi used LPAS fallback.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122302-e172b15c.log
+    kernel: e172b15ca8b4
+    note: EDGE cut c12122302-e172b15c
     state: working
   scaler:
     aura: dev-13ecd872706b
