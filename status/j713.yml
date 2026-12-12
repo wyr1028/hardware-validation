@@ -57,10 +57,10 @@ features:
     note: controller powered, 8 s scan sees 27 devices
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -73,33 +73,24 @@ features:
       outline; not merged yet'
     state: partial
   camera:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7513974467
-    kernel: 163e7e4ed47c
-    note: 'Exact #5088 with the matched J713 DTB. V4L2 delivered 20/20 discarded buffers.
-      DCP confirmed the camera indicator 258.144 ms before the first completed buffer.
-      Saved EDGE restored. Contributor row fedora-aurora#718 at exact 43d29da9f2fb19d867a8e6800cff2c9f07bdca98:
-      Fedora 45 CI RPMs published source-path=/dev/video0 for the Apple ISP and delivered
-      12/12 1080p NV12 buffers to a null sink. The authenticated stock packages were
-      reinstalled and the saved boot and denoise source were verified. https://github.com/aurora-silicon/fedora-aurora/pull/718
-      Linux #5483 changed files at 991c0ebf51a8 in one-shot batch gxb1210c: 3040x2880
-      delivered 90 frames at 30 fps before and after s2idle, with 1080p30 working
-      after each switch and zero camera or GPU errors. https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7591403925
-      Linux #5485 changed files at a561a6f500eb in the same batch: 1080p60 delivered
-      180 frames at 60 fps before and after s2idle, and the paired 1080p30 runs delivered
-      90 each. Toggling fps60 removed and restored the 60 fps intervals. Zero camera
-      errors. Saved kernel restored for both rows. https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591404664'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    kernel: 3ab95c81a636
+    note: Saved V4L2 20/20, installed Aurora denoise 12/12 and trial V4L2 20/20. One
+      upload and one shading preparation per stream. The selected file matches the
+      boot archive. Optical effect unverified.
     state: working
   capture-privacy-overlay:
-    aura: dev-12e72d8212bb
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
-    kernel: 669c36d9743b
-    note: Exact Fedora 45 aurora9 at 1760129b6dce passed all eight capture states
-      in shown fullscreen at 2560×1664. The camera + HQAI transition had equal green
-      and red stroke counts. Original packages restored.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7650656368
+    kernel: d523a9da61e7
+    note: 'Exact-head linux#5295 (d523a9da61e7, GNOME + Sway): strict-mode camera
+      LED auto vs camera=on indicator, HQ/LP/mixed admission after dcp_capture_indicator
+      present, style flip, panel-off revoke/relight, mode 1->2 lock, clean 41 s shutdown/reboot,
+      uncovered=0.'
     state: working
   center-stage:
     aura: dev-12e72d8212bb
@@ -158,10 +149,10 @@ features:
       PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -191,11 +182,20 @@ features:
     note: 'MSI over USB-C DP 2560x1440@240: HDR bt2100 correct (owner eyes-on) in
       GNOME + sway; fw-27 A007 no longer sent on Type-C'
     state: working
+  factory-data:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401
+    kernel: 3ab95c81a636
+    note: 27.2 stub, saved boot. All 23 raw records matched this Mac’s Hardware cache,
+      including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
+    state: working
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -233,13 +233,17 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: Apple MTP keyboard, multi-touch trackpad, Force Click and SMC power/lid
-      events enumerated in libinput
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
+    kernel: 3ab95c81a636
+    note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
+      verified by driver readback and the Settings helper at 23bb497e with isolated
+      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log.
+      Predates Linux PR 5453. Preset selection only. Native GTK row as active user
+      on 23bb497e, real pkexec, 5/5 selections and reads matched sysfs. Reopened at
+      Firm, restored Medium. Temporary files removed.
     state: working
   jpeg:
     aura: dev-13ecd872706b
@@ -355,10 +359,10 @@ features:
       Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -419,21 +423,23 @@ features:
     state: working
   speakers:
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-mute-fix-375.log
-    kernel: 669c36d9743b
-    note: 'speakerguardd-v2 0.69: volume steps clean; mute click fixed in speakerguardd#375
-      (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706)
-      mute edge 0.8-1.2x of steady in 11/12 runs vs stock 1.6-9.4x; ships with the
-      co-pin requiring pipewire-speaker-graph >= 3'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-speakers-login-screen.log
+    kernel: 3ab95c81a636
+    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
+      + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover
+      PASS (sgv2.voicing.j713 links=1 carrier=1, 0 trips, 0 AVC). Earlier mute-fix
+      row (speakerguardd#375): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-mute-fix-375.log'
     state: working
   stub-272:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: os-fw-version 27.2, system-fw-version 27.2, stage2 1.0.0b19
+    aura: dev-b93a92cf49ae
+    by: M4-272
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-m4-272-saved-handoff.md
+    kernel: 3ab95c81a63636fc7fc21614102dcdc4b285e4b7
+    note: 27.2 stub and system firmware on saved Edge. Stage 2 dev-b93a92cf49ae, GPU
+      handoff v2 and 130 live PMGR offsets within the restore lists. Boot success
+      confirmed and no pending trial.
     state: working
   tb-display-tunnel:
     by: RyanTheTide
@@ -516,10 +522,10 @@ features:
       wifibt wakes; 3/3 pings 0% loss, Enforcing, 0 failed.'
     state: working
   wifi:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

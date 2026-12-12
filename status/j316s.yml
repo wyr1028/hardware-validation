@@ -25,25 +25,15 @@ features:
       sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-hw-validate-night.log
     state: working
   bench-gpu:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7006551
-    kernel: f5f6446c0265
-    note: 'GB 6.7.1 Vulkan, same session on saved EDGE f5f6446c0265 (2026-12-06 23:10):
-      default mesa-aurora 26.3.0-39 44,869 / 43,079 (https://browser.geekbench.com/v6/compute/7006541
-      , https://browser.geekbench.com/v6/compute/7006554); next-pin candidate aurora-wip
-      d474c409 overlay (includes mesa#1861 AGX2 storage backings + GEMM cmat + fused
-      pairs) 56,021 / 57,336 (https://browser.geekbench.com/v6/compute/7006548 , https://browser.geekbench.com/v6/compute/7006551)
-      = +28.8 % (Face Detection 2.55x, Background Blur 1.65x, Feature Matching 1.50x),
-      compute CTS 221/225 0 failed, 0 GPU faults. Same-Mac macOS Metal 70,738 => 0.80x
-      with the candidate (0.62x default); lowest Gaussian Blur 0.42x, Particle Physics
-      0.44x; Stereo Matching 2.6x faster than Metal. OpenCL PASS 8/8 workloads (rusticl,
-      mesa-aurora-libOpenCL 1:26.3.0-39.fc45.aurora, https://browser.geekbench.com/v6/compute/7003570).
-      linux#4729 (merged 97e069f5, not yet in a saved EDGE) gives the legacy fw 13.5
-      backend a per-client syncobj wait hint: depth-1 conv2d 1.14-1.23x, compute.heavy
-      1.05-1.08x. Depth-1 DVFS (pstate 1 vs macOS P6) remains the largest gap (lane
-      M1-BACKPORT).'
+    date: '2026-12-12'
+    evidence: https://browser.geekbench.com/v6/compute/7013326
+    kernel: 8b06c2bae9f9
+    note: Stub 13.5. Geekbench 6.7.1 on AC, stock Fedora 45 Mesa 26.3.0-45 (07d1abe6e6),
+      Apple M1 Pro. Vulkan 58,687 and Rusticl OpenCL 18,481, 8/8 workloads on each.
+      Same Mac Metal 70,738 https://browser.geekbench.com/v6/compute/6987922. OpenCL
+      receipt https://browser.geekbench.com/v6/compute/7013328
     state: working
   bluetooth:
     aura: 1.0.0b19
@@ -52,10 +42,10 @@ features:
     kernel: 078b889fe0b2
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -64,15 +54,16 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   camera:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7518368139
-    issue: https://github.com/aurora-silicon/linux/pull/5149
-    kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
-    note: Disconnected internal panel. Exact one-shot test bypass delivered 20/20
-      V4L2 buffers. Default admission returned ENODEV and zero buffers on f5d65518.
-      Saved Aurora restored.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    issue: https://github.com/aurora-silicon/linux/pull/5739
+    kernel: 03dcabfc4e86
+    note: Panel disconnected. Diagnostic boot delivered 120/120 with one upload but
+      rejected the vertical coordinates. The saved driver also found an out-of-order
+      step. Saved denoise 12/12 and V4L2 20/20. Earlier default admission failed with
+      ENODEV. Optical effect unverified.
     state: partial
   capture-privacy-overlay:
     aura: 1.0.0b19
@@ -157,10 +148,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -212,12 +203,15 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-input.log
-    kernel: f5f6446c0265
-    note: keyboard + trackpad (Ryan)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
+    kernel: 8b06c2bae9f9
+    note: Stub 13.5. Prior keyboard and trackpad check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-input.log.
+      Saved Linux boot, SPI pressure and haptic capabilities present. Host feedback
+      off. Settings helper at 23bb497e declined, no writes. Firmware remains in control..
+      10/10 simulated add and bind decisions correct with read-only sysfs.
     state: working
   jpeg:
     aura: dev-470e4c9eee8e
@@ -349,10 +343,10 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   scaler:
     aura: 1.0.0b19
@@ -385,10 +379,14 @@ features:
       Stage 1 enrolment, release keys, installer option, read-only root still open.'
     state: partial
   sensors-aop:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2804#issuecomment-7469967416
-    kernel: 4030296dec2c
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-j413-j316s-motion.md
+    kernel: 03dcabfc4e86
+    note: 'Stub 13.5. One-shot Linux #5762 trial. Accelerometer and gyro passed direct
+      and buffered XYZ, three child rebinds and a 21 s RTC wake. Earlier sensor results
+      linked in evidence. Saved boot restored.'
     state: working
   sep:
     aura: 1.0.0b19
@@ -404,11 +402,13 @@ features:
     state: working
   speakers:
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-speakers-volume-mute-load.log
-    kernel: f5f6446c0265
-    note: 'speakerguardd-v2 0.70: volume steps clean, no crackle under 10-core load;
-      mute hard cut (fix speakerguardd#375)'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-speakers-login-screen.log
+    kernel: 8b06c2bae9f9
+    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
+      + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5: silent user -> gdm-greeter
+      -> autologin handover PASS; sgv2.voicing.j316 at 40 % on greeter, digital-zeros
+      protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-speakers-volume-mute-load.log'
     state: working
   stub-272:
     aura: 1.0.0b19
@@ -512,8 +512,8 @@ features:
       1->3, fail=0'
     state: working
   wifi:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working

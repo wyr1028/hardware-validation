@@ -136,6 +136,14 @@ def _fmt(v):
     return str(v)
 
 
+def _kernel_label(value):
+    """Abbreviate bare Git IDs only. Release and trial suffixes identify the build."""
+    label = str(value)
+    if re.fullmatch(r"[0-9a-fA-F]{13,64}", label):
+        return label[:12]
+    return " ".join(label.splitlines()).replace("|", "&#124;")
+
+
 def _src_link(s):
     if " + " in s:
         return " + ".join(_src_link(p.strip()) for p in s.split(" + "))
@@ -311,9 +319,12 @@ def render_boards(bl, cl, gl, feats, st_reader, states, cell):
                 if f.get("boards") and b["id"] not in f["boards"]:
                     continue
                 e = st.get(f["id"]) or {}
-                page.append(f"| {f['name']} | {cell(e)} | {str(e.get('kernel', ''))[:12]} | {e.get('date', '')} | "
+                page.append(f"| {f['name']} | {cell(e)} | {_kernel_label(e.get('kernel', ''))} | {e.get('date', '')} | "
                             f"{str(e.get('note', '')).replace('|', '/')} |")
             page.append("")
+            if b["id"] in ("k114s", "j413"):
+                with open(os.path.join(ROOT, "evidence", "egpu-drivers.md")) as matrix:
+                    page.append(matrix.read().rstrip())
         fn = f"{b['id']}.md"
         wanted.add(fn)
         with open(os.path.join(ROOT, "Boards", fn), "w") as fh:

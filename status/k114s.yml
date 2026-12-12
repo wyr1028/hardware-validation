@@ -10,13 +10,14 @@ features:
       159.2 us)'
     state: working
   av1:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: AV1 hardware decode (v4l2slav1dec) 60/60 frames BIT-EXACT vs ffmpeg reference
-      YUV
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge on the 27.2 stub. Nine hardware AV1 decodes, all 587 frames matched
+      FFmpeg including both 7680×4320 Main 10 streams (3/3 and 4/4). No scoped AVD
+      faults.
     state: working
   battery:
     aura: 1.0.0b19
@@ -56,10 +57,13 @@ features:
     note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-edge-c12101417-0bb278a5.log
-    kernel: 0bb278a539f2
-    note: EDGE cut c12101417-0bb278a5
+    aura: dev-b93a92cf49ae
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: saved default EDGE 487fee35 (kernel-only, Stage 2 7db0aca3 unchanged); verify
+      41 s boot_success=1 Enforcing 0 failed
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
@@ -82,30 +86,26 @@ features:
       units.
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
-    kernel: f5f6446c0265
-    note: Fedora 44 aurora9 at 1760129b6dce passed all eight shown and cropped fullscreen
-      states with temporary microphone-only provisioning. DRM confirmed a 96-row crop.
-      Stock graph, packages and shown mode restored. Separate guide-off calibration
-      at fbdb32ee measured a 117.54 x 63.73 px aperture with a 1512.21 px horizontal
-      centre. Automatic kernel ownership remains under test. Optical receipt https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7511597902
+    aura: dev-12e72d8212bb
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7649009896
+    kernel: 8c09f70c7f90
+    note: 'Exact-head linux#5295 (8c09f70c7f90, GNOME): PROLED pill LED-less default
+      camera + HQ/LP/mixed admission after dcp_capture_indicator present, style flip,
+      panel-off revoke/relight, mode 1->2 lock, clean 40 s shutdown/reboot (pstore=0),
+      uncovered=0.'
     state: working
   center-stage:
-    aura: 20261210-main-10f2289c
+    aura: dev-10f2289c6eb7
     by: MAC-K114S
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/linux/issues/4398#issuecomment-7578281181
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-center-stage-freshboot-016.log
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 0bb278a539f2
-    note: 'Signed aurora-camera-denoise-framing 0.1.0-14.fc44 on promoted 0bb278a539f2:
-      matches [sensor:imx958-uw], publishes 5 formats + camera.framing.supported=true
-      and accepts camera.framing=true once /sys/class/video4linux/video0/device/sensor
-      is populated after first open. Before first capture, camera-denoise #30 at
-      f438df35d783 selected the K114s fallback during a configuration check. Live
-      fresh-boot framing, moving-face coverage and Desk View remain open.'
-    state: partial
+    kernel: 7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge
+    note: 'Default repo aurora-camera-denoise(-framing) 0.1.0-16: fresh boot, before
+      any capture: board apple,k114s, camera.framing.supported=true, zoom max 3.0
+      (was false/ENODATA on -14/-15)'
+    state: working
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -142,44 +142,46 @@ features:
       (apple_aes, priority 150) registered in /proc/crypto with selftest passed.'
     state: working
   deep-sleep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f6dc1e7394e6186d5bb71e42e01306f9b039eaa3/evidence/k114s/20261208-deep-sleep-edge-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Published EDGE aurora-edge-20261207-1400 (84734bd0, carries #4708 + #4970
-      + #4904): 5/5 PMU-RTC (rtc1) deep cycles PASS in one boot with 4K TV physically
-      attached on HDMI-A-1 (1x20 s + 3x20 s + 1x120 s; boot object resumes 0 -> 1
-      -> 2 -> 3 -> 4 -> 5, wake latency 2.31-2.32 s, boot_id same). HDMI-A-1 tears
-      down cleanly for sleep and reconnects after every wake (3840x2160@60, 52 modes,
-      VRR/HDR intact, ~7.7-8.2 s); Wi-Fi back (ping 3.5-74 ms), 0 oops/panic, SELinux
-      Enforcing.'
+    aura: dev-b93a92cf49ae
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 487fee35 trial deep 3/3 + saved 2/2, aopcrash 0, oops 0, displays+Wi-Fi
+      back
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-edge-c12101417-0bb278a5.log
-    kernel: 0bb278a539f2
-    note: EDGE cut c12101417-0bb278a5
+    aura: dev-10f2289c6eb7
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
+    kernel: 3d1b89eef820
+    note: Stage 2 38d97870 (3d1b K114s DTB) keeps apple,min-brightness=10; eDP 3024x1986
+      + DP-2 1920x1080 enabled across deep 5 + s2idle 3 wakes; dcp 5/5 bound
     state: working
   display-audio:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/k114s/20261211-pipewire-monitor-audio.log
-    kernel: 0bb278a539f2
-    note: Acer DP and Samsung native HDMI named from EDID and each ran 618 continuous
-      stereo seconds with ERR 0 to 0 and no sampled XRUNs. Earlier audible native-HDMI
-      check also passed. GNOME switching remains pending.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-gnome-acer-dp.md
+    kernel: 3d1b89eef820
+    note: Acer DP, named QG270 S3, switched through the GNOME Shell greeter menu and
+      restored on 3d1b89eef820. Earlier 0bb278a539f2 runs measured 618 continuous
+      seconds on each of Acer DP and S90F HDMI with zero ERR or sampled XRUNs. Logged-in
+      desktop and HDMI switching remain unverified.
     state: working
   egpu:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4494#issuecomment-7439053781
-    issue: https://github.com/aurora-silicon/linux/issues/4494
-    kernel: 1675a62307d2
-    note: Saved boot after batch13 exposes GTX 1080 PCI function 0003:03:00.0 through
-      EG02, unbound after Nouveau probe -22. Its companion audio function still enumerates.
-      Earlier exact Edge 43600d85f386/dev-90b2157ae49d exposed Nouveau display and
-      render nodes. Enclosure-only power cycle queued with operator. No reprobe or
-      GPU workload in latest readback.
+    aura: dev-10f2289c6eb7
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/issues/5793
+    issue: https://github.com/aurora-silicon/linux/issues/5793
+    kernel: 3d1b89eef820
+    note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
+      TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether
+      reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and
+      10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak
+      of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494.
+      https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876
     state: partial
   ext-display:
     aura: 1.0.0b19
@@ -200,21 +202,26 @@ features:
       DP alt mode), DP-6 1920x1080@180 (dock behind the EG02 TB5 enclosure), eDP 3024x1986@120,
       all CRTCs active, DPMS on, saved default.'
     state: working
-  gpu:
-    aura: 1.0.0b19
+  factory-data:
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'Apple M5 Pro (G17S B1) Mesa 26.3.0-devel (d1c183b2c3): gpubench-vk render.light
-      130.3 us/submit rc 0, gpubench-gl 134.7 us/submit rc 0, 0 GPU faults. Mesa #2216
-      exact 5ff1add3 against 07dabcf3 on kernel 0bb278a539f2: 16,027 Vulkan CTS cases
-      per arm, 9,843 pass and 6,184 unsupported in both arms, with no changed cases
-      or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077
-      Mesa #2350 exact eb79e3a4eb61 on kernel 0bb278a539f2: all 8,153 GL CTS case
-      outcomes matched base (7,798 pass, 323 unsupported, 28 failures in each arm).
-      The 110-draw control produced 50 correct frames in each arm and zero GPU errors.
-      The base already omitted FEW_PRIMITIVES here. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7590578852'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401
+    kernel: 3d1b89eef820
+    note: 27.2 stub, saved boot. All 37 raw records matched this Mac’s Hardware cache,
+      including 0 iCCl. Separate ISP check against 26B8125 matched 10/10.
+    state: working
+  gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-mesa-layer-controls.md
+    kernel: 3d1b89eef820
+    note: 'Native GL post-XFB 4/4 and pipeline 5/5 on ff866e643588. Borealis 5/5 compile
+      controls confirm implicit Layer at 125 user words. No draw for the Layer test.
+      Mesa #2198 4d9264185fe7 vs df8eba7ac66a on 7.3.0-3d1b89eef820-48886132366.1-aurora-edge.
+      Vulkan compute with 96 loop-carried values per lane. Both matched 24,576 outputs
+      and preserved 256 trip counts. No new errors or faults. https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571'
     state: working
   gpu-neural:
     aura: 1.0.0b19
@@ -307,23 +314,27 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: Apple MTP keyboard, multi-touch trackpad, Force Click, OLED touch screen
-      and SMC power/lid events enumerated in libinput
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
+    kernel: 3d1b89eef820
+    note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
+      verified by driver readback and the Settings helper at 23bb497e with isolated
+      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log.
+      10/10 simulated add and bind decisions correct with read-only sysfs.
     state: working
   jpeg:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/issues/4463#issuecomment-7520888084
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     issue: https://github.com/aurora-silicon/linux/issues/4463
-    kernel: 163e7e4ed47c
-    note: 'Encode works; decode still off on T6050. 12-09 decode probe (ee826c09)
-      on camera163: no candidate row-width register gave a bit-exact decode, no faults.'
+    kernel: 3d1b89eef820
+    note: Saved Edge on the 27.2 stub. Bound JPEG encoders video12 and video15 delivered
+      16/16 NV12 and NV16 frames at 1080p, byte-identical on 8/8 pairs. PSNR-Y 36.82–37.53
+      dB via libjpeg-turbo. T6050 still exposes no hardware JPEG decoder. The earlier
+      probe changed only the first byte per row.
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
@@ -442,17 +453,14 @@ features:
       V4L2 decode/encode baseline.'
     state: working
   reboot:
-    aura: 10f2289c
+    aura: dev-b93a92cf49ae
     by: MAC-K114S
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261211-linux5594-reboot-comparison.md
-    issue: https://github.com/aurora-silicon/linux/issues/5592
-    kernel: 7.3.0-0bb278a539f2
-    note: 'Every saved-default reboot panics at shutdown (SError) and takes ~160 s
-      until the watchdog resets it. Linux #5594 at 445142ae3f6a passed five
-      trial reboots with 19–23 s journal gaps versus 141–142 s on its exact base.
-      The saved kernel was restored.'
-    state: partial
+    date: '2026-12-12'
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 3/3 plain reboots 36-43 s on promoted 487fee35, pstore 0, Wi-Fi/accel0/SGv2
+      ok
+    state: working
   refresh:
     aura: 20261210-main-10f2289c
     by: MAC-K114S
@@ -463,22 +471,23 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): s2idle rtcwake
-      PASS (wall=21s, success_delta=1, fail_delta=0, 3 connectors + dcp 5/5 + wifi
-      back, oops=0)'
+    aura: dev-b93a92cf49ae
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 487fee35 trial s2idle rtc1 3/3, displays+Wi-Fi back, 0 oops
     state: working
   scaler:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple-scaler via v4l2convert: 640x360->320x180 NV12, 5184000/5184000 bytes,
-      PSNR 33.12 dB vs ffmpeg bilinear'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge on the 27.2 stub. Both MSR24 scalers, video16 and video17, produced
+      identical 1080p to 720p NV12 output (4 frames each, PSNR-Y 38.37 dB vs Lanczos)
+      and identical NV12 to AR24 output (B/G/R 35.62/44.05/37.47 dB vs BT.709 limited).
+      Each ran 90/90 AL8V DMA-BUF frames through MCTF.
     state: working
   sdcard:
     aura: 1.0.0b19
@@ -522,13 +531,15 @@ features:
       enabled, touchid ready, 0 log errors.'
     state: working
   smc:
-    aura: 1.0.0b19
+    aura: dev-10f2289c6eb7
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: SMC hwmon sensors, 2 fans, AC online=1, lid/power input device, apple-pmu-rtc
-      (rtc1 wakealarm=yes)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
+    kernel: 3d1b89eef820
+    note: 'SMC hwmon + 2 fans + AC + lid + PMU RTC; NEW with 3d1b (#4857/#5664): thermal
+      zones soc-die-thermal + macsmc_soc_die (power_allocator), cpufreq cooling devices,
+      CPU energy model cpu0/6/12; 18-thread load: die 106.6 C at 10 s then held 99-100
+      C with CPU 4.18 -> ~2 GHz, 61.6 C after'
     state: working
   sme:
     aura: 1.0.0b19
@@ -540,23 +551,19 @@ features:
       length 64 bytes (sme/sme2/sme2p1)'
     state: working
   speakers:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-102-g2f575c73
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-sgv2-admission.log
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-sgv2-075-audible.log
     issue: https://github.com/aurora-silicon/speakerguardd/issues/188
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. AppleK114 audio card is present. SpeakerGuard v2 is enabled
-      but inactive because the AID49 admission condition refuses unqualified playback.
-      Speakers remain muted at the kernel floor. Exact #343 passed on a virtual null
-      sink with physical speakers silent. Contributor row asahi-audio#64, rule text
-      matching 9a29a71689138bbb5c83912d9e0fe789438800ed, tested as a WirePlumber drop-in
-      on kernel 0bb278a539f2 with a Plugable dock. At the login screen with no saved
-      default, selection changed from dock S/PDIF (1108) to internal speakers (1000).
-      The test was silent and covered default sink selection. https://github.com/aurora-silicon/asahi-audio/pull/64
-      Contributor silent greeter test for speakerguardd#382 at exact aa5ccbd58bd95ce13b98ca857bf5f7196c18befa,
-      Fedora 44 kernel 0bb278a539f2: greeter graph present, protection ready and zero
-      trips. Audible chime test pending. https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
+    kernel: 565bb6607ea1
+    note: 'Released signed F44 speakerguardd-v2 0.75 + aurora-audio 4.1-26 (AID49
+      v2), day rules: audible Noise.wav at 30 % to sgv2.voicing.k114 from the greeter
+      seat: protection granted on demand, amps=1 play=1 and speaker PCM RUNNING on
+      12/12 samples, 0 frames over capacity, 0 trips, 0 AVC; amp I/V sense carries
+      signal during playback (coil driven). Not yet: by-ear/acoustic confirmation
+      (greeter raw mic stays at floor) and the logged-in user audible leg. Earlier
+      silent greeter->user->greeter handover PASS (20261212-speakers-login-screen.log).'
     state: partial
   stub-272:
     aura: 1.0.0b19
@@ -660,25 +667,25 @@ features:
       not force link loss or run a storage workload.'
     state: working
   video:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: H.264, HEVC and VP9 hardware decode (v4l2sl*dec) 60/60 frames BIT-EXACT
-      vs ffmpeg reference YUV
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge on the 27.2 stub, GStreamer 1.28.9. AVD matched FFmpeg on 19/19
+      clips and 2,407/2,407 frames. H.264 660, HEVC 680 including 4K HDR10 and both
+      8K depths, VP9 480 and AV1 587. Zero scoped faults.
     state: working
   video-enc:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-mctf-t6050-26b8125.log
-    kernel: ea0e8739eef5
-    note: 'AVE T6050 (26B8125 CRC 1e27a926, DART SID 12): H.264/HEVC 8/8 streams 0
-      decode errors + apple-ave-mctf (/dev/video18, linux#5040 merged ea0e8739eef5,
-      head 8382bdff62d0) 30f 1080p AL8V 121.7 fps, PSNR-Y 30.713461 dB vs clean (inf
-      dB vs Neo ref), byte-identical repeat, l31 74.93 dB, H.264/HEVC non-regression
-      PASS, 0 faults. MSR23/MSR24 apple-scaler AL8V follow-up tracked in linux#5041.'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge on the 27.2 stub. AVE H.264 and HEVC decoded 4/4 1080p frames
+      each at 32.74 and 34.93 dB PSNR-Y. Both MSR24 scaler paths through MCTF improved
+      25.50 to 30.71 dB over frames 2–29. Identical repeats, level 31 at 74.93 dB
+      vs input. No scoped faults.
     state: working
   vrr:
     by: MAC-K114S
@@ -691,16 +698,17 @@ features:
       fullscreen (mutter policy).'
     state: working
   wake-on-lan:
-    aura: 20261210-main-10f2289c
+    aura: b93a92cf49ae
     by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/issues/3578#issuecomment-7577840483
+    date: '2026-12-12'
+    evidence: evidence/k114s/20261212-wowlan-487fee35.log
     issue: https://github.com/aurora-silicon/linux/issues/3578
-    kernel: 0bb278a539f2
-    note: 'Promoted 0bb278a539f2: wired WoL over USB-C dock Ethernet (17e9:6011, Wake-on
-      g) PASS from s2idle (2/2 woke in 10-12 s on broadcast magic packet, 24-26 s
-      before 35 s rtc1 alarm; negative control slept full 22 s to rtc1). Centauri
-      N1 WoWLAN magic-packet returns -EINVAL (-22), so Wi-Fi wake remains open (linux#3578).'
+    kernel: 487fee35a842
+    note: 'Saved EDGE 487fee35: wired dock WoL (magic, Wake-on g) PASS from s2idle
+      (12-10 row). Wi-Fi: armed WoWLAN any deep sleep now keeps the association (same
+      wiphy/BSSID, gateway at +0 s; unarmed re-creates the wiphy and rejoins <30 s),
+      but Wi-Fi traffic does not wake the host: 40 pings during a 70 s armed deep
+      sleep, woke only at the rtc1 alarm (71.9 s). N1 wake path open (linux#3578).'
     state: partial
   wifi:
     date: '2026-12-10'

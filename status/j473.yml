@@ -20,18 +20,14 @@ features:
       https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log
     state: working
   bench-gpu:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7006139
-    kernel: f5f6446c0265
-    note: 'GB 6.7.1 Vulkan on saved EDGE f5f6446c0265, Mesa overlays (nothing installed),
-      2026-12-06: aurora-wip 3537e239 42,112 / 40,068 (7006144, 7006147) -> mesa#1861
-      head 787942078a27 46,808 / 43,670 (7006139, 7006151); Face Detection 10.9k/11.3k
-      -> 20.7k/17.9k, Background Blur 14.7k/10.6k -> 18.5k/15.0k; 225 compute CTS
-      221/0/4, 0 GPU faults. No same-Mac Metal reference yet (J473 macOS 27.2 HV guest
-      resets, aura#684); J413 (8-core G14G) Metal 42,081. traces/gpu/20261206-agx2-gb6
-      (M2-BEAT-METAL).'
+    date: '2026-12-12'
+    evidence: https://browser.geekbench.com/v6/compute/7013338
+    kernel: a83e69cc592b
+    note: Stub 27.2. Geekbench 6.7.1, stock Fedora 45 Mesa 26.3.0-45 (07d1abe6e6),
+      Apple M2 10-core GPU. Vulkan 46,826 and Rusticl OpenCL 15,019, 8/8 workloads
+      on each. No same-machine Metal result available. OpenCL receipt https://browser.geekbench.com/v6/compute/7013342
     state: working
   bluetooth:
     aura: dev-13ecd872706b
@@ -42,10 +38,12 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    aura: dev-4b565ff8bf5d
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5134#issuecomment-7650677727
+    kernel: 8a79722bb7452ed9d2f685441ca6d6d7b16b52ed
+    note: M2, 56 s. Matched TTM, Nouveau and Thunderbolt modules. No eGPU. DCP timeouts
+      at shutdown. Saved EDGE restored.
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -139,10 +137,10 @@ features:
       disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   hdcp:
     by: MAC-J616S
@@ -165,12 +163,15 @@ features:
       path.
     state: na
   hdmi-out:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: native HDMI-A-1 1920x1080 active on Acer QG270
-      S3, dcp_bound=2/2, 0 DCP errors'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/aura/issues/699#issuecomment-7643862538
+    kernel: a83e69cc592b
+    note: J473 HDMI-A-1 connected and enabled at 1920x1080 180 Hz. Both EDID block
+      checksums pass, preferred DTD 1920x1080 60 Hz. Stage 1 ca25fefb selects 1024x768
+      60 Hz before Stage 2. Read-only saved boot, no hotplug test. Earlier native
+      evidence at evidence/j473/20261208-hw-validate-r3-84734bd0.log.
     state: working
   headphones:
     aura: 1.0.0b19
@@ -266,10 +267,12 @@ features:
       with GTX 1080 eGPU active (0 failed units, Enforcing)'
     state: working
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    aura: dev-4b565ff8bf5d
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5134#issuecomment-7650677727
+    kernel: 8a79722bb7452ed9d2f685441ca6d6d7b16b52ed
+    note: One 10 s RTC wake. Thunderbolt network carrier and M2 Vulkan after resume.
+      Disconnected Wi-Fi used LPAS fallback.
     state: working
   scaler:
     aura: dev-13ecd872706b
